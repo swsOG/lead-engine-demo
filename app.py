@@ -27,7 +27,7 @@ REQUEST_TIMEOUT = 12
 LIVE_LEAD_LIMIT = 5
 
 DEFAULT_CONTEXT = {
-    "brand": "Humble Grape / Vivat Bacchus",
+    "brand": "Demo Wine Bar",
     "location": "Farringdon / London Bridge, London",
     "offer": (
         "private dining, wine tastings, corporate events, team socials, "
@@ -890,7 +890,7 @@ def trim_email_to_word_window(body):
     words = body.split()
     if len(words) <= 120:
         return body
-    return " ".join(words[:116]) + "\n\nBest,\nEvents Team — on behalf of Humble Grape / Vivat Bacchus"
+    return " ".join(words[:116]) + "\n\nBest,\nEvents Team — on behalf of Demo Wine Bar"
 
 
 def deterministic_live_output(lead, research, params, provider="deterministic"):
@@ -928,7 +928,7 @@ def llm_prompt(lead, research, params):
         "Return strict JSON only with keys: fit_score, reason, suggested_contact_role, "
         "email_subject, email_body, confidence. Use only the supplied research. Label inferences. "
         "Email body must be 80-120 words, mention one relevant offer only, avoid generic lines, "
-        "and sign off exactly as 'Events Team — on behalf of Humble Grape / Vivat Bacchus'.\n\n"
+        "and sign off exactly as 'Events Team — on behalf of Demo Wine Bar'.\n\n"
         f"Brand: {params['brand']}\nOffer: {params['offer']}\nICP: {params['icp']}\n"
         f"Lead: {json.dumps(lead)}\nResearch: {json.dumps(research)}"
     )
@@ -992,7 +992,7 @@ def gemini_json(prompt, schema):
 def call_gemini_score_lead(lead, research, params):
     print(f"API call: Gemini score lead={lead.get('name')!r}")
     prompt = (
-        "You are scoring a hospitality lead for Humble Grape / Vivat Bacchus. "
+        "You are scoring a hospitality lead for Demo Wine Bar. "
         "Return strict JSON only with score, reason, contact_role. "
         "Score must be an integer from 1 to 10. Use only supplied research. "
         "If something is inferred, label it as an inference. Avoid generic phrases like strong fit.\n\n"
@@ -1014,7 +1014,7 @@ def call_gemini_draft_email(lead, research, params, score_output):
         "Email body rules: 80-120 words; specific to the lead; use one real signal from research or clearly labelled inference; "
         "mention one relevant offer only; do not say I hope you're well; do not say I wanted to reach out; "
         "do not use generic phrases like strong fit; include one clear CTA; sign off exactly as: "
-        "Events Team — on behalf of Humble Grape / Vivat Bacchus.\n\n"
+        "Events Team — on behalf of Demo Wine Bar.\n\n"
         f"Brand: {params['brand']}\nOffer: {params['offer']}\nICP: {params['icp']}\n"
         f"Lead: {json.dumps(lead)}\nResearch: {json.dumps(research)}\nScore output: {json.dumps(score_output)}"
     )
@@ -1034,7 +1034,7 @@ def validate_email_body(body):
     word_count = len(body.split())
     if word_count < 80 or word_count > 120:
         raise ValueError("Email word count outside 80-120")
-    if "Events Team — on behalf of Humble Grape / Vivat Bacchus" not in body:
+    if "Events Team — on behalf of Demo Wine Bar" not in body:
         raise ValueError("Email missing required sign-off")
 
 

@@ -411,12 +411,12 @@ class LiveModeTest(unittest.TestCase):
             "body": (
                 "Hi Practice Manager,\n\n"
                 "Example Legal LLP's corporate client work suggests partner-led hosting moments where privacy matters. "
-                "For Humble Grape / Vivat Bacchus, the useful angle is a private dining option for client dinners after meetings, "
+                "For Demo Wine Bar, the useful angle is a private dining option for client dinners after meetings, "
                 "rather than a broad events pitch. It gives partners somewhere central and considered for a small group conversation, "
                 "with enough polish for clients but without the formality of a hotel dining room.\n\n"
                 "Would a short private dining note with two suitable formats and sample timings be useful?\n\n"
                 "Best,\n"
-                "Events Team — on behalf of Humble Grape / Vivat Bacchus"
+                "Events Team — on behalf of Demo Wine Bar"
             ),
             "angle": "private client dinner",
         }
